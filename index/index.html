@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input</title>
+</head>
+<body>
+
+    <h2>Form Input</h2>
+    <form action="input.php" onsubmit="return validateForm()" method="post">
+        <label for="kecamatan">Kecamatan:</label><br>
+        <input type="text" id="kec" name="kecamatan" value=""><br><br>
+        
+        <label for="longitude">Longitude:</label><br>
+        <input type="text" id="long" name="longitude" value=""><br><br>
+        
+        <label for="latitude">Latitude:</label><br>
+        <input type="text" id="lat" name="latitude" value=""><br><br>
+        
+        <label for="Luas">Luas:</label><br>
+        <input type="text" id="luas" name="Luas" value=""><br><br>
+        
+        <input type="submit" value="Submit">
+    </form>
+    
+    <p id="informasi" style="color: red;"></p>
+
+    <script>
+    // This is your function, with event.preventDefault() 
+    // replaced by "return false" for the form to work.
+    function validateForm() {
+        let luas = document.getElementById("luas").value;
+        let text = "";
+
+        if (isNaN(luas) || luas < 1) {
+            text = "Data Luas harus berupa angka dan tidak boleh bernilai negatif";
+            document.getElementById("informasi").innerHTML = text;
+            return false; // This will stop the form from submitting
+        }
+        
+        // If the 'if' condition is false, the form is valid
+        document.getElementById("informasi").innerHTML = ""; // Clear any old errors
+        return true; // This will allow the form to submit
+    }
+    </script>
+    
+</body>
+</html>
